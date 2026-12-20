@@ -64,7 +64,7 @@ or newer**. GitHub-hosted runners already satisfy this; if your job runs
 |---|---|---|---|
 | `files` | No | *(git-tracked *.md / *.mmd / *.mdx)* | Space-separated glob patterns to validate |
 | `strict` | No | `false` | Pass `--strict`, promoting advisory warnings to failures |
-| `version` | No | `^0.75.0` | npm version range for `@mermaid-lint/cli` |
+| `version` | No | `^0.84.1` | npm version range for `@mermaid-lint/cli` |
 | `working-directory` | No | `.` | Directory to run mermaid-lint from |
 
 ### About `version`
@@ -161,6 +161,13 @@ this repo, so nothing here can enforce or detect it.
 
 Bumping the major version starts a new alias (`v2`) and leaves the previous one
 pinned to its last release, so existing `@v1` consumers keep working.
+
+## Maintainer
+
+Created and maintained by [Jason Worden](https://github.com/jasonworden) as part
+of [mermaid-lint](https://github.com/jasonworden/mermaid-lint). Contributions
+and [issues](https://github.com/jasonworden/mermaid-lint-action/issues) are welcome.
+If it saves you time, you can sponsor the work on [GitHub Sponsors](https://github.com/sponsors/jasonworden) or [Ko-fi](https://ko-fi.com/jasonworden).
 
 ## License
 

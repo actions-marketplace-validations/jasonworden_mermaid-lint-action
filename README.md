@@ -1,6 +1,7 @@
 # mermaid-lint-action
 
 [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-mermaid--lint-blue?logo=github)](https://github.com/marketplace/actions/mermaid-lint)
+[![mermaid-lint](https://img.shields.io/github/actions/workflow/status/jasonworden/mermaid-lint-action/mermaid.yml?branch=main&label=mermaid-lint&labelColor=24292f&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI%2BPGRlZnM%2BPHBhdGggaWQ9ImhlYWQiIGQ9Ik0yNiAzNFYyM0MyNiAxMyA0MCA3IDYyIDRDNTQgMTAgNDYgMTggNDYgMjdWMzRaIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPGcgaWQ9ImJydXNoIj48dXNlIGhyZWY9IiNoZWFkIiBmaWxsPSIjZTIzZDc4IiBzdHJva2U9IiNlMjNkNzgiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMi41IDMwVjI1QzMyLjUgMTkgMzggMTQgNDUgMTFNMzkuNSAzMFYyN0MzOS41IDIzIDQyIDE5IDQ1LjUgMTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4MWY1NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c%2BPG1hc2sgaWQ9ImdhcCI%2BPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjZmZmIi8%2BPHVzZSBocmVmPSIjaGVhZCIgZmlsbD0iIzAwMCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjYuNSIvPjwvbWFzaz48L2RlZnM%2BPHBhdGggZD0iTTMyIDUxVjU5IiBzdHJva2U9IiMwZTlmOGUiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8%2BPHBhdGggZD0iTTE4IDM4SDQ2VjQwQTkgOSAwIDAgMSAzNyA0OUgyN0E5IDkgMCAwIDEgMTggNDBaIiBmaWxsPSIjZjA4YzAwIiBzdHJva2U9IiNmMDhjMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxnIG1hc2s9InVybCgjZ2FwKSI%2BPHVzZSBocmVmPSIjYnJ1c2giIHRyYW5zZm9ybT0ibWF0cml4KC0xIDAgMCAxIDY0IDApIi8%2BPC9nPjx1c2UgaHJlZj0iI2JydXNoIi8%2BPC9zdmc%2B)](https://github.com/jasonworden/mermaid-lint-action/actions/workflows/mermaid.yml)
 
 Validate Mermaid diagrams in your CI pipeline with **inline PR annotations** — errors appear directly on the diff lines where they occur.
 
@@ -64,7 +65,7 @@ or newer**. GitHub-hosted runners already satisfy this; if your job runs
 |---|---|---|---|
 | `files` | No | *(git-tracked *.md / *.mmd / *.mdx)* | Space-separated glob patterns to validate |
 | `strict` | No | `false` | Pass `--strict`, promoting advisory warnings to failures |
-| `version` | No | `^0.84.1` | npm version range for `@mermaid-lint/cli` |
+| `version` | No | `^0.86.1` | npm version range for `@mermaid-lint/cli` |
 | `working-directory` | No | `.` | Directory to run mermaid-lint from |
 
 ### About `version`
@@ -110,6 +111,37 @@ Errors appear as inline annotations on the PR diff:
 ```
 docs/api.md:42: error: Expecting 'SPACE', got: '->'
 ```
+
+## Status badge
+
+GitHub gives every workflow file a badge showing its latest result on your
+default branch. A badge covers a whole workflow file, not one job or step, so
+give this action a workflow of its own, such as `.github/workflows/mermaid.yml`:
+
+```yaml
+name: mermaid-lint
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  mermaid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jasonworden/mermaid-lint-action@v1
+```
+
+Then add the badge to your README, with `OWNER/REPO` replaced:
+
+```markdown
+[![mermaid-lint](https://img.shields.io/github/actions/workflow/status/OWNER/REPO/mermaid.yml?branch=main&label=mermaid-lint&logo=mermaid)](https://github.com/OWNER/REPO/actions/workflows/mermaid.yml)
+```
+
+The badge works the same without this action, and the
+[mermaid-lint docs](https://github.com/jasonworden/mermaid-lint/blob/main/docs/ci-and-precommit.md#status-badge)
+show GitHub's plain badge and a workflow that runs the CLI directly.
 
 ## Requirements
 
